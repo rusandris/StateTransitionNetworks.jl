@@ -150,17 +150,9 @@ x = [0.1, 0.2, 0.7, 0.3, 0.8, 0.3, 0.2, 0.8]
 binning = ValueBinning(RectangularBinning(3))
 symb_seq = codify(binning, x) #first order -> [1,1,3,1,3,1,1,3]
 higher_order_symbolics!(symb_seq,2) #turn into pairs of symbols in-place (N-k+1 gets replaced, if k is the order)
-
-julia> symb_seq[1:end-1]
-  7-element Vector{Int64}:
-    4
-    6
-   10
-    6
-   10
-    4
-    6
+# -> [4,6,10,6,10,4,6]
 ```
+
 ### Transition statistics and measures from non-autonomous dynamics    
 If the time series isn't stationary (due to non-autonomous effects like drives and parameter drifts), the transition matrix is built using an ensemble-based approach. Symbol transitions and their statistics are gathered from stepping an ensemble of initial conditions, recording each ensemble member's evolution from one instantaneous attractor to another.
 
